@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; worker-src 'self'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23492ffb' width='32' height='32' rx='7'/%3E%3Cpath d='M8 11v10m8-14v18m8-13v8' stroke='white' stroke-linecap='round' stroke-width='4'/%3E%3C/svg%3E">
 <meta name="description" content="BlotDesk · 浏览器本地分析 WB 原图，复核选区、导出定量明细和原图对照页。可直接使用演示图。">
@@ -198,4 +198,12 @@
 const model8=restoreWeights({"seed":91215,"steps":2800,"layers":[{"inp":1,"out":6,"k":3,"w":54,"b":6},{"inp":6,"out":6,"k":3,"w":324,"b":6},{"inp":6,"out":12,"k":3,"w":648,"b":12},{"inp":12,"out":12,"k":3,"w":1296,"b":12},{"inp":12,"out":20,"k":3,"w":2160,"b":20},{"inp":20,"out":20,"k":3,"w":3600,"b":20},{"inp":32,"out":12,"k":3,"w":3456,"b":12},{"inp":12,"out":12,"k":3,"w":1296,"b":12},{"inp":18,"out":6,"k":3,"w":972,"b":6},{"inp":6,"out":6,"k":3,"w":324,"b":6},{"inp":6,"out":3,"k":1,"w":18,"b":3}]});
 const baseline9=restoreWeights({"seed":81215,"steps":2200,"layers":[{"inp":1,"out":6,"k":3,"w":54,"b":6},{"inp":6,"out":6,"k":3,"w":324,"b":6},{"inp":6,"out":12,"k":3,"w":648,"b":12},{"inp":12,"out":12,"k":3,"w":1296,"b":12},{"inp":12,"out":20,"k":3,"w":2160,"b":20},{"inp":20,"out":20,"k":3,"w":3600,"b":20},{"inp":32,"out":12,"k":3,"w":3456,"b":12},{"inp":12,"out":12,"k":3,"w":1296,"b":12},{"inp":18,"out":6,"k":3,"w":972,"b":6},{"inp":6,"out":6,"k":3,"w":324,"b":6},{"inp":6,"out":1,"k":1,"w":6,"b":1}]});
 if(offset14*4!==weightData14.length)throw Error("模型文件不完整");weightData14=null;
-boot14.finish();</script></body></html>
+boot14.finish();
+// Register after all models are available. Analytics and user data are not involved.
+if ('serviceWorker' in navigator && location.protocol !== 'file:' &&
+    location.pathname === '/blotdesk/' && !location.search && window.top === window) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'}).catch(() => {})
+  }, {once:true})
+}
+</script></body></html>
