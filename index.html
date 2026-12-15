@@ -160,11 +160,11 @@ main header .logo,main header h1,main header .tag,main header small{display:none
 #app12 .guideTrial summary{font-weight:650;color:#08695d}
 @media(max-width:600px){#links12 button:last-child{grid-column:span 2}}
 </style>
-<div id="app12">
+<div id="bootStatus" role="status" style="padding:12px 20px;background:#e0f3ef;color:#124a41;text-align:center;font:15px/1.5 system-ui">正在加载本机分析模型，请稍候…<noscript>请开启 JavaScript 后重新打开网页。</noscript></div><div id="app12" inert>
 <div id="nav12"><div class="row"><div class="logo"><i></i><i></i><i></i></div><div><h1>BlotDesk</h1><small>WB 工作台　1.3 内测</small></div></div>
 <nav id="links12"><button data-page="check">图片体检</button><button data-page="quant">原图定量</button><button data-page="layout">投稿排版</button><button data-page="source">原图对照</button><button data-page="learn">WB 教程</button></nav><small class="online12">●　本机计算</small></div>
 <div class="page12" id="source" hidden><input hidden type="file" id="input13" multiple accept=".tiff,.tif,.png"><input hidden type="file" id="restore13" accept=".zip">
-<div class="head12"><div><div class="eyebrow12">SOURCE DATA　 /　原图对照</div><h2>从原始采集图到论文附页</h2></div><button data-do="demo">打开练习</button><button data-do="open">载入项目</button><button class="go" data-do="new">新建项目</button></div>
+<div class="head12"><div><div class="eyebrow12">SOURCE DATA　 /　原图对照</div><h2>从原始采集图到论文附页</h2></div><button data-do="demo">完整练习（3 个面板）</button><button data-do="open">载入项目</button><button class="go" data-do="new">新建项目</button></div>
 <div id="info13" role="status" hidden></div>
 
 <div id="empty13" class="blank13">
@@ -193,10 +193,10 @@ main header .logo,main header h1,main header .tag,main header small{display:none
 <div class="upload12" id="drop12"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 32V7m-9 9 9-9 9 9M7 27v10q0 4 4 4h26q4 0 4-4V27"/></svg><h2>拖入单张图片</h2><button class="go" data-pick12>选择 WB 图片</button><p>TIFF、PNG 或 JPG　·　最大 40 MiB / 1600 万像素</p><small>照片可做外观检查。定量请用仪器原图。</small></div>
 <div class="qcard12 guide12"><div class="eyebrow12">第一次试用</div>
 <h2>不用准备自己的实验数据</h2>
-<p>先看一份公开原图，拖动取图框，检查两侧取图和标注如何对应。也可以直接体验泳道定位与定量。</p>
-<div class="actions12"><button class="go" id="trySource">练习原图对照</button><button id="tryQuant">练习原图定量</button></div>
-<small>建议用电脑 Chrome 或 Edge。练习含教学标记，不能作为自己的实验结果。</small></div></div>
-<div class="entry13"><div><b>把论文条带和原图放在同一页</b><p>从一次取图生成左右对照、虚线框和泳道条件表。</p></div><button data-page="source">制作原图对照页 →</button></div><details class="guideTrial"><summary>试完后，怎样反馈？</summary>
+<p>用同一张公开原图，试试 AI 自动框选泳道，或拖动取图框，核对裁剪图和完整原图。</p>
+<div class="actions12"><button class="go" id="tryQuant">练习原图定量</button><button id="trySource">练习原图对照</button></div>
+<small>首次练习加载约 114 KB。建议用电脑 Chrome 或 Edge。示例仅供练习。</small></div></div>
+<div class="entry13"><div><b>把论文条带和原图放在同一页</b><p>从一次取图生成左右对照、虚线框和泳道条件表。</p></div><button data-page="source">制作原图对照页</button></div><details class="guideTrial"><summary>试完后，怎样反馈？</summary>
 <p>请直接把使用感受发给邀请人。这里不会自动收集或提交任何反馈。</p>
 <p>① 你想完成什么任务？以前怎么做，花了多久？<br>② 这次在哪一步需要修改？最后有没有导出可用的结果？<br>③ 下次你会主动再用吗？为什么？</p>
 <small>只需文字。请勿发送未公开的原图、样本名或项目压缩包。</small></details><p class="dim" style="margin-top:14px">体检按图像特征初筛。定量页由两套轻量 U-Net 在本机推荐条带区域，无需 API Key。外观判断不能确定蛋白身份、表达变化或实验是否成功。</p>
@@ -267,17 +267,25 @@ main header .logo,main header h1,main header .tag,main header small{display:none
 <div id="results" hidden><section class="box"><div class="row"><h2>分析结果</h2><button id="fromQuant13">用确认框制作原图对照</button><button id="inspect12">体检并准备图版</button><button class="right" id="edit">返回复核</button><button id="svg">SVG</button><button id="png">PNG</button><button id="csv" class="go">明细 CSV</button><button id="log">分析记录 JSON</button><button id="pdf">来源页 PDF</button></div>
 <details class="bar"><summary>保存复核标注（可选）</summary><label><input type="checkbox" id="opt9">我已核对选框，有权将这份标注用于模型改进。</label> <button id="export9" disabled>下载本地标注 JSON</button><p class="dim">仅包含文件指纹、图像尺寸、页码、通道、信号方向和框坐标。不含原图、样本名或定量结果，不会自动上传。文件指纹可用于匹配原图，分享前请核实授权。</p></details>
 <p id="caption" class="tip"></p><p id="notes" class="warn"></p><div class="result scroll" id="chart"></div><div id="comparison"></div><h3>组内汇总</h3><div id="aggregate" class="scroll"></div><h3 class="bar">每个样本</h3><div id="values" class="scroll"></div></section></div>
-<footer><details><summary>计算方法与使用范围</summary><p>轻量 U-Net 从公开 WB 的工程框和人工标注学习条带位置。整排定位结合间距、方向、局部对比度和候选分数，低置信度时可回退至旧版候选。网络只用于定位。请核对多排、标尺、弱带和背景。不得将输出视为真值。原始读数 = 区域像素和。整排候选按图像特征和公开标注训练的核回归模型排序。点选模式以点击位置为起点向两侧搜索，可能跨过空道或误选标尺。亮带净值 = 原始读数 − 区域面积 × 背景值，暗带取相反数。工程可指定左右各 1 px 的均值或中位数、四边环或左右、上下各 3 px 的中位数。单图自动模式按图像特征选择背景。部分宽幅图比较平移 1 px 后左右均值与四边环中位数的稳定性。其他图可自动选取同 X、同尺寸空白行的均值。请核对背景是否覆盖其他信号。保留负值。内参模式先逐样本取目标/内参，再按需除以指定组均值。误差线为样本标准差。未推断实验设计或进行显著性检验。</p><p>图中每一行显示对应原图的连续范围，包含测量区间的其他泳道。预览拉伸不影响计算与导出。图像无法保证线性，导出分辨率不能增加有效原始像素。用于个人复核与制图初稿。刷新会清空会话，导出后保留原件与分析记录。</p></details>样例来自 <a href="https://data.mendeley.com/datasets/vwcy56z5jh/1" target="_blank" rel="noopener">Pillai 等 · Mendeley Data</a>、<a href="https://elifesciences.org/articles/91204/figures" target="_blank" rel="noopener">Abreo 等 · eLife 91204</a>、<a href="https://elifesciences.org/articles/107597/figures#fig5" target="_blank" rel="noopener">van der Pijl 等 · eLife 107597</a>、 <a target="_blank" rel="noopener" href="https://elifesciences.org/articles/109170/figures#fig6">Guy 等 · eLife 109170 · Fig. 6</a> 和 <a href="https://data.mendeley.com/datasets/nptpkvvtjs/1" target="_blank" rel="noopener">K. Saleh · Western Blots</a>（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>），Fiji 对照来自 <a href="https://github.com/matthew-sanders5/blottool/tree/main/validation" target="_blank" rel="noopener">BlotTool</a>。仅用于公开数据复核，不能作为自己的研究数据。</footer></main><div id="paper"></div><dialog id="loadingPublic" aria-label="读取公开示例" style="border:1px solid #bbd8d6;border-radius:15px;padding:24px;color:#154747;max-width:88vw">
-<strong>正在加载公开示例</strong><p>首次打开需要一点时间，你的文件留在本机。</p><button id="cancelPublic" type="button">取消加载</button></dialog>
+<footer><details><summary>计算方法与使用范围</summary><p>轻量 U-Net 从公开 WB 的工程框和人工标注学习条带位置。整排定位结合间距、方向、局部对比度和候选分数，低置信度时可回退至旧版候选。网络只用于定位。请核对多排、标尺、弱带和背景。不得将输出视为真值。原始读数 = 区域像素和。整排候选按图像特征和公开标注训练的核回归模型排序。点选模式以点击位置为起点向两侧搜索，可能跨过空道或误选标尺。亮带净值 = 原始读数 − 区域面积 × 背景值，暗带取相反数。工程可指定左右各 1 px 的均值或中位数、四边环或左右、上下各 3 px 的中位数。单图自动模式按图像特征选择背景。部分宽幅图比较平移 1 px 后左右均值与四边环中位数的稳定性。其他图可自动选取同 X、同尺寸空白行的均值。请核对背景是否覆盖其他信号。保留负值。内参模式先逐样本取目标/内参，再按需除以指定组均值。误差线为样本标准差。未推断实验设计或进行显著性检验。</p><p>图中每一行显示对应原图的连续范围，包含测量区间的其他泳道。预览拉伸不影响计算与导出。图像无法保证线性，导出分辨率不能增加有效原始像素。用于个人复核与制图初稿。刷新会清空会话，导出后保留原件与分析记录。</p></details>样例来自 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10942587/" target="_blank" rel="noopener noreferrer">van Gerwen 等 · eLife 89212</a>、<a href="https://data.mendeley.com/datasets/vwcy56z5jh/1" target="_blank" rel="noopener">Pillai 等 · Mendeley Data</a>、<a href="https://elifesciences.org/articles/91204/figures" target="_blank" rel="noopener">Abreo 等 · eLife 91204</a>、<a href="https://elifesciences.org/articles/107597/figures#fig5" target="_blank" rel="noopener">van der Pijl 等 · eLife 107597</a>、 <a target="_blank" rel="noopener" href="https://elifesciences.org/articles/109170/figures#fig6">Guy 等 · eLife 109170 · Fig. 6</a> 和 <a href="https://data.mendeley.com/datasets/nptpkvvtjs/1" target="_blank" rel="noopener">K. Saleh · Western Blots</a>（<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>），Fiji 对照来自 <a href="https://github.com/matthew-sanders5/blottool/tree/main/validation" target="_blank" rel="noopener">BlotTool</a>。仅用于公开数据复核，不能作为自己的研究数据。</footer></main><div id="paper"></div><dialog id="loadingPublic" aria-label="读取公开示例" style="border:1px solid #bbd8d6;border-radius:15px;padding:24px;color:#154747;max-width:88vw">
+<strong>正在加载公开示例</strong><p><span id="publicProgress"></span>。你的文件留在本机。</p><button id="cancelPublic" type="button">取消加载</button></dialog>
 <script>
 const samplePaths=Object.freeze({"samples/guy-a468142e1a76.bin": "a468142e1a769c0109ddd9dc2dac22be3ff4539b2ca8c1c14940f31646d533a4", "samples/pillai-75e3c7ae84d3.bin": "75e3c7ae84d34c7c31ec957ff5d5c94fd012a439aac99cb50e6981a6e307d84f", "samples/abreo-1a364631e4d8.bin": "1a364631e4d82aa68e5797e8b58b94f518f4a9e0597a7e3cabe2bd6e3aa4df45", "samples/saleh-853bb249458f.bin": "853bb249458f208d62583c87560fca8b53053e3d4feb87e7a1a6794b1f18c72a", "samples/studio-be17807dd525.bin": "be17807dd5258e1d9980ff082226243874b3f3e7deb6e2630e65daead5057abf", "samples/example-a-a7362ae75b99.bin": "a7362ae75b99afe3aa0782cb1675b4c551dff404498ac04088e2174e5e8fa058", "samples/example-b-7fda41d6f5d8.bin": "7fda41d6f5d860a6cad8358ff491b8ca091c4324b9e11faa38ec45578257e96d", "samples/example-c1-f6cf737403cf.bin": "f6cf737403cfe5794fc1c457facff989c135d2a1bb0a9cc315b19045bfad9b02", "samples/example-c2-3b8b3e0193ca.bin": "3b8b3e0193caf1288ffffaf80973c61d52bfbfe69fde6519233761dc818bdb39"})
 const loadedSamples=new Map()
-async function publicBytes(path,signal){
+const publicSizes={"samples/guy-a468142e1a76.bin": 1305220, "samples/pillai-75e3c7ae84d3.bin": 118510, "samples/abreo-1a364631e4d8.bin": 1647973, "samples/saleh-853bb249458f.bin": 1382252, "samples/studio-be17807dd525.bin": 282388, "samples/example-a-a7362ae75b99.bin": 311391, "samples/example-b-7fda41d6f5d8.bin": 116643, "samples/example-c1-f6cf737403cf.bin": 660685, "samples/example-c2-3b8b3e0193ca.bin": 318951}
+async function publicBytes(path,signal,onRead){
  if(!Object.hasOwn(samplePaths,path))throw Error('示例地址无效')
  if(loadedSamples.has(path))return loadedSamples.get(path)
  const response=await fetch(path,{method:'GET',mode:'same-origin',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal})
  if(!response.ok)throw Error('示例暂时无法读取')
- const bytes=new Uint8Array(await response.arrayBuffer())
+ const reader=response.body.getReader(),bytes=new Uint8Array(publicSizes[path])
+ let i=0
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  bytes.set(value,i);i+=value.length;onRead(value.length)
+ }
+ if(i!==bytes.length)throw Error('文件未读完')
  const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),c=>c.toString(16).padStart(2,'0')).join('')
  if(hex!==samplePaths[path])throw Error('示例校验失败')
  loadedSamples.set(path,bytes)
@@ -291,15 +299,23 @@ async function withSamples(paths,run){
  dialog.oncancel=cancel
  document.getElementById('cancelPublic').onclick=cancel
  loadingPublicNow=true
- const timer=setTimeout(cancel,75000)
+ let timedOut=false
+ const total=paths.reduce((t,p)=>t+(loadedSamples.has(p)?0:publicSizes[p]),0)
+ let received=0
+ function onRead(n){
+  received+=n
+  document.getElementById('publicProgress').textContent='已读取 '+Math.round(received/1024)+' / '+Math.ceil(total/1024)+' KB'
+ }
+ onRead(0)
+ const timer=setTimeout(()=>{timedOut=true;cancel()},300000)
  try{
   if(paths.some(p=>!loadedSamples.has(p)))dialog.showModal()
-  await Promise.all(paths.map(p=>publicBytes(p,stop.signal)))
+  await Promise.all(paths.map(p=>publicBytes(p,stop.signal,onRead)))
  }catch(e){
   const cancelled=stop.signal.aborted
   stop.abort()
   dialog.close()
-  if(!cancelled)alert('公开示例加载失败，请稍后重试。也可以直接使用自己的本地文件。')
+  if(!cancelled||timedOut)alert('公开示例加载失败，请稍后重试。也可以直接使用自己的本地文件。')
   return
  }finally{
   clearTimeout(timer)
@@ -1899,7 +1915,9 @@ async function processFile(file,i,demo=false){
  if(data)installProject(l0,studio,data)
  if(!i){layers=[];sample=demo;$('baseline').innerHTML='<option value="">保留原始口径</option>';$('ring').value='3';$('title').value=demo?'Guy et al. · eLife 109170 · Figure 6 · display TIFF':'Western blot'}
  insert(l0,i)
- if(demo==='saleh'){
+ if(demo==='quick'){
+  $('title').value='van Gerwen et al. · eLife 89212 · Fig. 6 supplement 2 · training'
+ }else if(demo==='saleh'){
   const l=active(),region={x:400,y:1230,w:990,h:180}
   l.title='α-actinin';l.region=region;l.n=6;l.bgY=700;l.bgMode='strip'
   l.boxes=fitRow(image,0,-1,region,6).map(r=>fillBox({...r,guide:region}));l.picked=l.boxes[0].id
@@ -1913,6 +1931,7 @@ async function processFile(file,i,demo=false){
   layers[0].boxes.forEach((r,i)=>{r.group=groups[Math.floor(i/2)]||'';r.name=r.group+' '+(i%2+1)})
  }
  $('notice').hidden=!sample;$('notice').textContent='公开样例 · 位置来自实际模型推理。按论文预填信号通道、分组与内参，仍请核对。只供演示。该 8 位图复算的 CTD2mo 组均值为 0.546，作者表中为 1.180（WT = 1），不能用作作者结果。'
+ if(sample==='quick')$('notice').textContent='公开练习 · van Gerwen 等，eLife 89212，图 6 补图 2，CC BY 4.0。已在本机运行模型，无预设选框。请核对目标排、泳道和背景后再计算，结果仅供练习。'
  if(sample==='saleh')$('notice').textContent='K. Saleh · Western Blots · DOI 10.17632/nptpkvvtjs.1 · CC BY 4.0。预设一排范围、6 条泳道与背景 Y=700。青橙框由软件按像素分配，紫色虚线为背景。确认后可与 BlotTool 的 Fiji 读数逐条比对。'
  if(sample==='studio')$('notice').textContent='van der Pijl 等 · eLife 107597 · 图 5 · CC BY 4.0。已载入原工程。可从快速选区切换到自动识别，再恢复工程选框。示例仅供复核。'
  if(sample==='demo7')$('notice').textContent='Pillai 等 · Mendeley Data · CC BY 4.0。只加载单张 TIFF。请核对左侧标尺是否已排除。点「快速选区」可比较单排候选，点「点一条选整排」可自行指定目标。'
@@ -2293,7 +2312,7 @@ function calculate(){
  }
  const mismatches=audit.filter(t=>t.delta>=1e-6)
  if(mismatches.length)flags.add('工程复核有 '+mismatches.length+' / '+audit.length+' 框与存档净值绝对差达到或超过 0.000001，请逐项核对原软件设置后再使用。')
- if(sample==='demo7'||sample==='weak7')flags.add('公开 TIFF 仅供点选与定量演示。')
+ if(sample==='quick'||sample==='demo7'||sample==='weak7')flags.add('公开 TIFF 仅供点选与定量演示。')
  else if(sample==='studio')flags.add('公开工程仅供软件验证。');else if(sample==='saleh')flags.add('Saleh 公开图仅用于软件验证。')
  else if(sample)flags.add('公开展示图与作者定量表存在明显偏差，仅演示操作，勿用作论文结果。')
  const info=layers.map(l=>({name:l.title.trim(),file:l.img.name,sha256:l.img.hash,page:(l.img.page||0)+1,pages:l.img.pageCount||1,w:l.img.w,h:l.img.h,bits:l.img.bits,kind:l.img.kind,missing:l.img.missing||0,channel:channel(l),polarity:l.dir>0?'bright':'dark',background:l.bgMode,ringPx:l.bgMode==='ring'?ringFor(l):null,automatic:l.automatic,decision:l.decision,projectHash:l.studio?.hash,backgroundY:l.bgY??null,boxes:l.boxes,region:l.region,candidates:l.proposals,display:cropBounds(l)}))
@@ -2308,7 +2327,7 @@ function titleText(x,y,t,size=15,weight=400,align='start',color='#183143'){retur
 function line(x,y,a,b,color='#264254',sw=1.4){return '<path d="M '+x+' '+y+' L '+a+' '+b+'" stroke="'+color+'" stroke-width="'+sw+'"/>'}
 function figure(z){
  const cell=Math.max(108,...z.stats.map(s=>s.label.length*16+24)),W=Math.max(900,cell*z.stats.length+172,z.title.length*24+80),left=132,span=W-left-54,dx=span/z.stats.length
- let s=titleText(40,45,z.title||'Western blot',23,700)+titleText(40,74,sample==='demo7'?'PUBLIC DATA / Pillai et al. · 10.17632/vwcy56z5jh.1 · CC BY 4.0':sample==='weak7'?'PUBLIC DATA / Abreo et al. · eLife 91204 · CC BY 4.0':sample==='studio'?'PUBLIC DATA / van der Pijl et al. · eLife 107597 · CC BY 4.0':sample==='saleh'?'PUBLIC DATA  /  Saleh · Western Blots · ChemiDoc MP · 8-bit RGB export':sample?'PUBLIC DATA  /  Guy et al. · eLife 109170 · CC BY 4.0 · display TIFF':'WB   /   Independent analysis · review draft',15,500,'start','#146d62')+line(40,92,W-40,92,'#bbccd2')
+ let s=titleText(40,45,z.title||'Western blot',23,700)+titleText(40,74,sample==='quick'?'PUBLIC DATA / van Gerwen et al. · eLife 89212 · CC BY 4.0':sample==='demo7'?'PUBLIC DATA / Pillai et al. · 10.17632/vwcy56z5jh.1 · CC BY 4.0':sample==='weak7'?'PUBLIC DATA / Abreo et al. · eLife 91204 · CC BY 4.0':sample==='studio'?'PUBLIC DATA / van der Pijl et al. · eLife 107597 · CC BY 4.0':sample==='saleh'?'PUBLIC DATA  /  Saleh · Western Blots · ChemiDoc MP · 8-bit RGB export':sample?'PUBLIC DATA  /  Guy et al. · eLife 109170 · CC BY 4.0 · display TIFF':'WB   /   Independent analysis · review draft',15,500,'start','#146d62')+line(40,92,W-40,92,'#bbccd2')
  let y=120
  layers.forEach((l,i)=>{
   const r=z.info[i].display,w=Math.min(span-10,290*r.w/r.h),h=w*r.h/r.w,x=(W-w)/2
@@ -2333,7 +2352,7 @@ function figure(z){
   s+=titleText(x,y+330,g.label,15,600,'middle')+titleText(x,y+351,'n = '+g.n,13,400,'middle')
  })
  y+=387;s+=line(40,y,W-40,y,'#bbccd2')+titleText(40,y+28,'Dots: observations. Mean ± sample SD for n ≥ 2. Background: '+z.info.map(l=>l.background==='ring'?l.ringPx+' px ring median':l.background==='strip'?'matched mean Y='+l.backgroundY:l.background==='sides'?'1 px side mean':'1 px side median').join(' / '),15)+titleText(40,y+52,'Continuous source crops. Lane numbers refer to measurement rows in each image. See CSV for pairing.',14)
- if(z.flags.length)s+=titleText(40,y+76,['studio','demo7','weak7'].includes(sample)?'TEST ONLY · Recalculated from public TIFF':sample==='saleh'?'TEST ONLY · K. Saleh · 10.17632/nptpkvvtjs.1 · CC BY 4.0 · measured and cropped':sample?'DEMO ONLY · Display values differ from published quantification.':'Quality flags present. Check the measurement record before use.',14,600,'start','#9c471f')
+ if(z.flags.length)s+=titleText(40,y+76,['quick','studio','demo7','weak7'].includes(sample)?'TEST ONLY · Recalculated from public TIFF':sample==='saleh'?'TEST ONLY · K. Saleh · 10.17632/nptpkvvtjs.1 · CC BY 4.0 · measured and cropped':sample?'DEMO ONLY · Display values differ from published quantification.':'Quality flags present. Check the measurement record before use.',14,600,'start','#9c471f')
  const H=Math.ceil(y+100)
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="white"/>'+s+'</svg>'
 }
@@ -2357,7 +2376,7 @@ $('confirm').onclick=()=>{
 }
 $('edit').onclick=()=>{step(1);refresh(true);window.scrollTo(0,0)}
 function download(s,type,name){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=(sample==='demo7'||sample==='weak7'?sample+'-':sample==='studio'?'Studio-demo-':sample==='saleh'?'Saleh-demo-':sample?'Guy-public-':'WB-')+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=(sample==='quick'?'van-Gerwen-demo-':sample==='demo7'||sample==='weak7'?sample+'-':sample==='studio'?'Studio-demo-':sample==='saleh'?'Saleh-demo-':sample?'Guy-public-':'WB-')+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 $('svg').onclick=()=>download(answer.svg,'image/svg+xml','figure.svg')
 $('png').onclick=async()=>{
@@ -3420,12 +3439,26 @@ $('fromQuant13').onclick=()=>{
  go('source')
  bring13(list,sample13||!project13.length?'new':'panel')
 }
-function demo13(){return withSamples(demoData13.map(row=>row[2]),openDemo13)}
-async function openDemo13(){
+function demo13(quick=false){
+ const subset=quick?[demoData13[1]]:demoData13
+ return withSamples(subset.map(row=>row[2]),()=>openDemo13(subset))
+}
+function quickQuant13(){
+ const [name,hash,path]=demoData13[1]
+ return withSamples([path],async()=>{
+  try{
+   const raw=await new Response(new Blob([loadedSamples.get(path)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('')
+   if(digest!==hash)throw Error('练习原件校验失败')
+   await processFile(new File([raw],name),0,'quick')
+  }catch(e){message('读取练习失败，请使用新版电脑浏览器重试。')}
+ })
+}
+async function openDemo13(subset){
  if(project13.length&&!confirm('打开练习会替换当前项目，请先保存需要的内容。继续吗？'))return
  return work13(async()=>{
   const demo=[]
-  for(const [name,hash,bytes] of demoData13){
+  for(const [name,hash,bytes] of subset){
    const raw=await new Response(new Blob([loadedSamples.get(bytes)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
    const {s}=await read13(new File([raw],name))
    if(s.hash!==hash)throw Error('练习原件校验失败')
@@ -3442,7 +3475,7 @@ async function openDemo13(){
     continue
    }
    const p=panel13(demo.length)
-   const first=demo.length===0
+   const first=hash===demoData13[0][1]
    p.title=first?'Example A':'Example B'
    p.caption=first?'Three regions from one scan':'Single region with flanking lanes preserved'
    p.lanes=8;p.labels='1, 2, 3, 4, 5, 6, 7, 8'
@@ -4030,8 +4063,10 @@ ui13.addEventListener('click',e=>{
  render13()
 })
 
-$('trySource').onclick=()=>{go('source');if(!project13.length)demo13()}
-$('tryQuant').onclick=()=>{go('quant');if(!layers.length)$('saleh').click()}
+$('trySource').onclick=()=>{go('source');if(!project13.length)demo13(true)}
+$('tryQuant').onclick=()=>{go('quant');if(!layers.length)quickQuant13()}
 go('check')
+$('app12').inert=false
+$('bootStatus').remove()
 })();
 </script></html>
