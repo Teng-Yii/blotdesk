@@ -1,6 +1,6 @@
 // One public, content-verified application per release. Never cache a file from the editor.
 const home = self.registration.scope
-const revision = '816e461a8f2db944550dfd0ff068c599cdcac14a288140ecace38c1ca18f227e'
+const revision = '7cb5d420fcdda424dd9895236b30677a79ff344d09ae0c887c97219ae626c472'
 const prefix = 'blotdesk-release-' + new URL(home).pathname + '-'
 const name14 = prefix + revision
 
